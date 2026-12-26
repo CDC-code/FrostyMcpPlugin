@@ -5,7 +5,7 @@
     <TargetFrameworks>net48</TargetFrameworks>
     <AssemblyTitle>FrostyMcpPlugin</AssemblyTitle>
     <Product>FrostyMcpPlugin</Product>
-    <Copyright>Copyright 漏  2026</Copyright>
+    <Copyright>Copyright ©  2026</Copyright>
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <UseWPF>true</UseWPF>
