@@ -37,11 +37,12 @@ jobs:
         shell: pwsh
         run: |
           $frostyRoot = (Join-Path $env:GITHUB_WORKSPACE 'FrostyToolsuite') + '\'
-          $solution = Join-Path $env:GITHUB_WORKSPACE 'FrostyMcpPlugin-src\FrostyMcpPlugin.sln'
+          $project = Join-Path $env:GITHUB_WORKSPACE 'FrostyMcpPlugin-src\FrostyMcpPlugin.csproj'
           Write-Host "FrostyRoot: $frostyRoot"
-          Write-Host "Solution: $solution"
-          if (-not (Test-Path -LiteralPath $solution)) { throw "Solution was not found at $solution" }
-          msbuild $solution /restore /m /v:minimal "/p:Configuration=Developer - Debug" /p:Platform=x64 "/p:FrostyRoot=$frostyRoot"
+          Write-Host "Project: $project"
+          if (-not (Test-Path -LiteralPath $project)) { throw "Project was not found at $project" }
+          # Build the project directly so the global Configuration/Platform reach its ProjectReferences.
+          msbuild $project /restore /m /v:minimal "/p:Configuration=Developer - Debug" /p:Platform=x64 "/p:FrostyRoot=$frostyRoot"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Collect plugin binary
