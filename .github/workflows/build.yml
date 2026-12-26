@@ -1,0 +1,62 @@
+name: Build FrostyMcpPlugin
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build.yml"
+      - "Bridge/**"
+      - "Extensions/**"
+      - "Properties/**"
+      - "FrostyMcpPlugin.csproj"
+      - "FrostyMcpPlugin.sln"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout plugin
+        uses: actions/checkout@v4
+        with:
+          path: FrostyToolsuite/Plugins/FrostyMcpPlugin
+          fetch-depth: 1
+
+      - name: Checkout matching FrostyToolsuite source
+        uses: actions/checkout@v4
+        with:
+          repository: CadeEvs/FrostyToolsuite
+          ref: v1.0.6.3
+          path: FrostyToolsuite
+          fetch-depth: 1
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build FrostyMcpPlugin (Developer - Debug | x64)
+        shell: pwsh
+        run: |
+          $frostyRoot = "$env:GITHUB_WORKSPACE\FrostyToolsuite\"
+          $solution = "$frostyRoot\Plugins\FrostyMcpPlugin\FrostyMcpPlugin.sln"
+          msbuild $solution /restore /m /v:minimal "/p:Configuration=Developer - Debug" /p:Platform=x64 "/p:FrostyRoot=$frostyRoot"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Collect plugin binary
+        shell: pwsh
+        run: |
+          $dll = "$env:GITHUB_WORKSPACE\FrostyToolsuite\FrostyEditor\bin\Developer\Debug\Plugins\FrostyMcpPlugin.dll"
+          if (-not (Test-Path -LiteralPath $dll)) { throw "Build output was not found at $dll" }
+          $stage = "$env:GITHUB_WORKSPACE\artifact\FrostyMcpPlugin"
+          New-Item -ItemType Directory -Path $stage -Force | Out-Null
+          Copy-Item -LiteralPath $dll -Destination $stage
+          Get-Item -LiteralPath $dll | Select-Object FullName, Length, LastWriteTime
+          Get-FileHash -LiteralPath $dll -Algorithm SHA256 | Format-List
+          Get-Content -LiteralPath $dll -AsByteStream -TotalCount 2 | Format-Hex
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FrostyMcpPlugin-v1.15.0-win-x64
+          path: artifact/FrostyMcpPlugin/FrostyMcpPlugin.dll
+          if-no-files-found: error
+          retention-days: 7
