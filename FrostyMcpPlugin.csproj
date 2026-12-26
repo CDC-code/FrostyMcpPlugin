@@ -5,7 +5,7 @@
     <TargetFrameworks>net48</TargetFrameworks>
     <AssemblyTitle>FrostyMcpPlugin</AssemblyTitle>
     <Product>FrostyMcpPlugin</Product>
-    <Copyright>Copyright ©  2026</Copyright>
+    <Copyright>Copyright 漏  2026</Copyright>
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <UseWPF>true</UseWPF>
@@ -55,15 +55,23 @@
   <ItemGroup>
     <ProjectReference Include="$(FrostyRoot)FrostyControls\FrostyControls.csproj">
       <Private>false</Private>
+      <SetConfiguration>Configuration=$(Configuration)</SetConfiguration>
+      <SetPlatform>Platform=$(Platform)</SetPlatform>
     </ProjectReference>
     <ProjectReference Include="$(FrostyRoot)FrostyHash\FrostyHash.vcxproj">
       <Private>false</Private>
+      <SetConfiguration>Configuration=$(Configuration)</SetConfiguration>
+      <SetPlatform>Platform=$(Platform)</SetPlatform>
     </ProjectReference>
     <ProjectReference Include="$(FrostyRoot)FrostyPlugin\FrostyCore.csproj">
       <Private>false</Private>
+      <SetConfiguration>Configuration=$(Configuration)</SetConfiguration>
+      <SetPlatform>Platform=$(Platform)</SetPlatform>
     </ProjectReference>
     <ProjectReference Include="$(FrostyRoot)FrostySdk\FrostySdk.csproj">
       <Private>false</Private>
+      <SetConfiguration>Configuration=$(Configuration)</SetConfiguration>
+      <SetPlatform>Platform=$(Platform)</SetPlatform>
     </ProjectReference>
   </ItemGroup>
 
