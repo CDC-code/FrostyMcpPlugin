@@ -19,7 +19,7 @@ jobs:
       - name: Checkout plugin
         uses: actions/checkout@v4
         with:
-          path: FrostyToolsuite/Plugins/FrostyMcpPlugin
+          path: FrostyMcpPlugin-src
           fetch-depth: 1
 
       - name: Checkout matching FrostyToolsuite source
@@ -36,8 +36,11 @@ jobs:
       - name: Build FrostyMcpPlugin (Developer - Debug | x64)
         shell: pwsh
         run: |
-          $frostyRoot = "$env:GITHUB_WORKSPACE\FrostyToolsuite\"
-          $solution = "$frostyRoot\Plugins\FrostyMcpPlugin\FrostyMcpPlugin.sln"
+          $frostyRoot = (Join-Path $env:GITHUB_WORKSPACE 'FrostyToolsuite') + '\'
+          $solution = Join-Path $env:GITHUB_WORKSPACE 'FrostyMcpPlugin-src\FrostyMcpPlugin.sln'
+          Write-Host "FrostyRoot: $frostyRoot"
+          Write-Host "Solution: $solution"
+          if (-not (Test-Path -LiteralPath $solution)) { throw "Solution was not found at $solution" }
           msbuild $solution /restore /m /v:minimal "/p:Configuration=Developer - Debug" /p:Platform=x64 "/p:FrostyRoot=$frostyRoot"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
